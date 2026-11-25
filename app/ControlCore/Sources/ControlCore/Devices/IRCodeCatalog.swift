@@ -49,6 +49,8 @@ public struct IRCodeCatalog: Sendable {
             return NECEncoder.signal(address: Self.logitechAddress, command: Self.logitechCommand(for: key))
         case .ac(let state):
             return CoolixEncoder.signal(for: state)
+        case .acAction(.swing):
+            return CoolixEncoder.signal(code: CoolixEncoder.swingCode)
         case .acAction(.louverStep):
             return CoolixEncoder.signal(code: CoolixEncoder.louverStepCode, repeats: 1)
         }

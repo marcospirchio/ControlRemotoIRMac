@@ -8,6 +8,8 @@ public enum ACFan: String, Codable, CaseIterable, Sendable {
 
 /// Acciones del aire que no forman parte del estado (Coolix las envía como comandos sueltos).
 public enum ACAction: String, Codable, CaseIterable, Sendable {
+    /// Activa/desactiva el movimiento automático de las aletas (alternar).
+    case swing
     /// Mueve la aleta vertical una posición (como el botón del control original).
     case louverStep
 }

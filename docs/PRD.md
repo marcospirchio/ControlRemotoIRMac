@@ -52,8 +52,8 @@ comandos enviados desde la Mac al emisor por LAN.
   - [ ] Modo: frío, calor, seco, ventilación, automático.
   - [ ] Temperatura 17–30 °C con control tipo dial/slider.
   - [ ] Velocidad de ventilador: auto, 1, 2, 3.
-  - [ ] Aletas verticales: botón "Mover aletas"; cada toque mueve la aleta un paso (igual que el control original)
-        y mantenerlo apretado repite el paso.
+  - [ ] Aletas verticales: botón "Swing" (activa/desactiva el movimiento automático) y botón "Mover aletas"
+        (cada toque mueve la aleta un paso; mantenerlo apretado repite el paso).
   - [ ] El panel muestra el último estado enviado y lo recuerda al reabrir la app.
 
 ### Feature 4: Control del parlante Logitech Z607
@@ -127,7 +127,7 @@ comandos enviados desde la Mac al emisor por LAN.
 ## 9. Preguntas abiertas
 
 1. ~~Modos del aire~~ → **Resuelto:** frío, calor, seco, ventilación y automático; ventilador auto/1/2/3.
-2. ~~Swing~~ → **Resuelto:** el equipo no tiene swing continuo; un botón mueve la aleta un paso por toque
-   (código grabado `B20FE0`). La app no puede saber la posición real de las aletas.
+2. ~~Swing~~ → **Resuelto:** swing automático `B26BE0` (alternar) y paso de aleta `B20FE0` (grabado), ambos validados.
+   La app no puede saber si el swing quedó activo ni la posición real de las aletas.
 3. **TV — encendido/apagado separados:** Samsung tiene códigos separados de "encender" y "apagar" además del alternar. ¿Se prefiere usar los separados (más confiables en escenas)? A validar en prueba.
 4. **Comunicación con el emisor:** reimplementar el protocolo Tuya en Swift (app autocontenida) vs. reusar el script Python como servicio auxiliar. Se decide en `/arch`.

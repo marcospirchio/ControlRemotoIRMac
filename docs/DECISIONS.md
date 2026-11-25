@@ -12,8 +12,8 @@
 - Midea MSBI-12H-01F: protocolo **Coolix** (no Midea). **Validado** con una grabación del control original:
   `B2 3F 40` = frío, 24 °C, ventilador máximo. Los estados se generan, no se graban.
   Validado también un estado no grabado (frío 22 °C).
-  Paso de aleta vertical = `B20FE0` (grabado; un paso por envío; se envía 1 sola trama; validado). El `B26BE0` genérico de Coolix en este equipo
-  alterna otra cosa en el visor ("on/off"), no las aletas.
+  Swing automático = `B26BE0` (alternar; el visor muestra on/off; validado).
+  Paso de aleta vertical = `B20FE0` (grabado; un paso por envío; se envía 1 sola trama; validado).
 - Logitech Z607: códigos de Z906 y Z5500 **no funcionan** y el control original está roto.
   Se recuperaron (una sola vez, vía API "IR Control Hub") los códigos que Smart Life tenía grabados:
   NEC extendido, dirección `0x8070` (mute 185, bluetooth 186, next 175, previous 174, vol+ 199, vol- 200).

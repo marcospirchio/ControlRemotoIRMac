@@ -7,8 +7,9 @@
 /// Vector validado en hardware: frío, 24 °C, ventilador 3 → `0xB23F40`.
 public enum CoolixEncoder {
     public static let offCode: UInt32 = 0xB27BE0
-    /// Mueve la aleta vertical un paso por envío. Grabado del control del MSBI-12H-01F (coincide con
-    /// "step" de IRremoteESP8266). El "swing" genérico (`0xB26BE0`) en este equipo alterna otra función del visor.
+    /// Alterna el swing automático de las aletas (validado en el MSBI-12H-01F; el visor muestra on/off).
+    public static let swingCode: UInt32 = 0xB26BE0
+    /// Mueve la aleta vertical un paso por envío. Grabado del control del MSBI-12H-01F.
     public static let louverStepCode: UInt32 = 0xB20FE0
 
     // Tiempos medidos en la captura del control original del aire.
