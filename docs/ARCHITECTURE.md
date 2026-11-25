@@ -76,6 +76,12 @@ ControlMac/
 └── docs/
 ```
 
+**Ajuste en implementación (M1):** lo que no depende de UI vive en un paquete Swift local
+`app/ControlCore/` (`Sources/ControlCore/{IR,Tuya,Devices}` + `Tests/ControlCoreTests`), que la app importa.
+Así se compila y prueba con `swift build`/`swift test` sin abrir Xcode. Incluye la herramienta de terminal `cmc`
+(`swift run --package-path app/ControlCore cmc tv volUp`, desde la raíz) para probar contra el hardware real.
+Execution, Persistence y Scheduling se agregan a ese paquete cuando se implementen.
+
 **Capas** (equivalente a controller → service → repository):
 `Features (Views + Stores @Observable)` → `CommandExecutor` → `IRCodeCatalog` → `TuyaClient` → red.
 Las vistas nunca hablan con `TuyaClient` directo.
@@ -224,6 +230,10 @@ Archivos con secretos de `scripts/` (`tinytuya.json`, `devices.json`) siguen fue
 ## Edge cases y consideraciones importantes
 
 - **Permiso de Red local (macOS 15+):** sin aceptarlo, TCP/UDP a la LAN falla silenciosamente → `Info.plist` necesita `NSLocalNetworkUsageDescription`; la UI debe explicar el error si se deniega.
+- **Emisor inalcanzable por ARP (observado en M1):** a veces la Mac recibe los broadcasts UDP del emisor pero
+  la conexión TCP falla con `Host is down` (entrada ARP `incomplete`) durante 30 s o más; luego se resuelve solo.
+  Mitigación: conexión persistente (ADR-2) + reintentos; si persiste, reservar IP fija en el router.
+  A seguir midiendo con la app corriendo.
 - **Emisor dormido / caído:** reintentos de ADR-2; si fallan, `ConnectionBadge` en rojo y el botón tocado muestra error (no se "traga" el clic).
 - **Cambio de IP:** si la conexión falla, `TuyaDiscovery` escucha ~10 s; si encuentra el `gwId`, actualiza `host` y reintenta. Recomendado: reservar IP fija en el router.
 - **Key inválida (emisor reseteado):** el emisor cierra la conexión o responde basura → error específico "La local key cambió, volvé a importarla".
