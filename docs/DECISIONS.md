@@ -5,6 +5,8 @@
 - La Mac habla directo con el emisor IR (`<ip-del-emisor>`, protocolo Tuya 3.3) vía `tinytuya`.
 - La cuenta de Tuya IoT se usa **una sola vez** para obtener la `local key`. Después no se depende de la nube.
 - Si el emisor se resetea o se re-vincula en Smart Life (cambio de router/WiFi), la key cambia y hay que volver a correr `tinytuya wizard`.
+- ⚠️ **Pendiente (usuario):** el Access Secret del proyecto cloud en Tuya IoT se mostró en texto plano al correr el wizard.
+  Regenerarlo o borrar el proyecto cloud (ya no se necesita: key y códigos están guardados localmente).
 
 ## D-002 · Códigos IR generados + grabación como respaldo — DECIDIDO
 
