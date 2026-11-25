@@ -104,7 +104,7 @@ Todo se persiste como JSON en `~/Library/Application Support/ControlMac/`. No ha
 | `tv(TVKey)` | power, powerOn, powerOff, volUp, volDown, mute, chUp, chDown, up, down, left, right, ok, back, home, menu, exit, source | `.tv(.volUp)` |
 | `speaker(SpeakerKey)` | power, volUp, volDown, mute, bluetooth, next, previous | `.speaker(.mute)` |
 | `ac(ACState)` | estado completo | `.ac(ACState(power: true, mode: .cool, temp: 24, fan: .three))` |
-| `acAction(ACAction)` | swing, step | `.acAction(.swing)` |
+| `acAction(ACAction)` | louverStep | `.acAction(.louverStep)` |
 
 #### ACState — `ac_state.json` (último estado enviado)
 | Campo | Tipo | Restricciones |
@@ -174,7 +174,8 @@ No hay API REST: es una app local. Contratos entre capas:
 | Parlante (power) | grabado | `learned_codes.json` | — |
 | Aire | Coolix (24 bits, cada byte + su inverso, trama repetida 2 veces) | header ≈4570/4570, bit ≈545, uno ≈1600, cero ≈545, gap entre tramas ≈4570 (medido en la captura) | frío/24 °C/fan 3 → `B2 3F 40` |
 
-Coolix — comandos especiales (no son estado): apagar `B27BE0`, swing `B26BE0`, paso de aleta `B20FE0`.
+Coolix — comandos especiales (no son estado): apagar `B27BE0`; paso de aleta vertical `B20FE0` (grabado del control real;
+mueve la aleta una posición por envío; se envía **una sola trama**). `B26BE0` (swing genérico) en este equipo alterna otra función del visor: no usar.
 La tabla exacta de modo/temperatura/ventilador se toma de IRremoteESP8266 (`ir_Coolix.cpp`) y se valida con el vector capturado.
 
 ## Integraciones externas
@@ -241,6 +242,6 @@ Archivos con secretos de `scripts/` (`tinytuya.json`, `devices.json`) siguen fue
 - **Comandos concurrentes:** `CommandExecutor` serializa; un clic durante una escena se encola detrás.
 - **Repetición (mantener apretado):** `RepeatButton` reenvía cada ~200 ms mientras se mantiene, máx. 30 repeticiones.
 - **Coolix en modos dry/auto:** el ventilador se fuerza a auto; la UI deshabilita el selector de ventilador en esos modos.
-- **Swing/paso:** son toggles sin estado; no se guardan en `ACState`.
+- **Paso de aleta:** comando suelto sin estado; no se guarda en `ACState`. En la UI es un `RepeatButton` (mantener apretado = varios pasos).
 - **Escenas con TV:** usar `powerOn`/`powerOff` discretos (Samsung data 153/152) si se validan en M1; si no, `power` (toggle) con advertencia.
 - **Zona horaria:** usar `Calendar.current`; DST irrelevante hoy en Argentina pero el cálculo no debe asumir offsets fijos.

@@ -52,7 +52,8 @@ comandos enviados desde la Mac al emisor por LAN.
   - [ ] Modo: frío, calor, seco, ventilación, automático.
   - [ ] Temperatura 17–30 °C con control tipo dial/slider.
   - [ ] Velocidad de ventilador: auto, 1, 2, 3.
-  - [ ] Aletas verticales (solo sube/baja): botón "swing" (movimiento continuo on/off) y botón "paso" (mueve la aleta una posición por toque, al llegar al extremo vuelve).
+  - [ ] Aletas verticales: botón "Mover aletas"; cada toque mueve la aleta un paso (igual que el control original)
+        y mantenerlo apretado repite el paso.
   - [ ] El panel muestra el último estado enviado y lo recuerda al reabrir la app.
 
 ### Feature 4: Control del parlante Logitech Z607
@@ -126,7 +127,7 @@ comandos enviados desde la Mac al emisor por LAN.
 ## 9. Preguntas abiertas
 
 1. ~~Modos del aire~~ → **Resuelto:** frío, calor, seco, ventilación y automático; ventilador auto/1/2/3.
-2. ~~Swing~~ → **Resuelto:** solo aletas verticales. En Coolix "swing" y "paso" son comandos de alternar/avanzar (no estado);
-   la app no puede saber la posición real. Validar en M1 que los códigos Coolix de swing (`B26BE0`) y paso (`B20FE0`) funcionan.
+2. ~~Swing~~ → **Resuelto:** el equipo no tiene swing continuo; un botón mueve la aleta un paso por toque
+   (código grabado `B20FE0`). La app no puede saber la posición real de las aletas.
 3. **TV — encendido/apagado separados:** Samsung tiene códigos separados de "encender" y "apagar" además del alternar. ¿Se prefiere usar los separados (más confiables en escenas)? A validar en prueba.
 4. **Comunicación con el emisor:** reimplementar el protocolo Tuya en Swift (app autocontenida) vs. reusar el script Python como servicio auxiliar. Se decide en `/arch`.

@@ -67,6 +67,13 @@ struct EncoderTests {
         #expect(signal.pulses.count == 2 * (2 + 96 + 2))
     }
 
+    @Test("Coolix: el paso de aleta se envía una sola vez, como el control original")
+    func coolixLouverStepSingleFrame() throws {
+        let signal = try IRCodeCatalog(learnedCodes: [:]).signal(for: .acAction(.louverStep))
+        #expect(signal.pulses.count == 2 + 96 + 2)
+        #expect(coolixBytes(signal) == [0xB2, 0x4D, 0x0F, 0xF0, 0xE0, 0x1F])
+    }
+
     @Test("Coolix: temperatura fuera de rango se acota a 17…30")
     func coolixClampsTemperature() {
         let tooHot = ACState(power: true, mode: .cool, temperature: 40, fan: .auto)

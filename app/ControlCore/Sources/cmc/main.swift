@@ -8,7 +8,7 @@ Uso: cmc <aparato> <comando> [opciones]   (ejecutar desde la raíz del repo)
   cmc speaker <\(SpeakerKey.allCases.map(\.rawValue).joined(separator: "|"))>
   cmc ac off
   cmc ac <\(ACMode.allCases.map(\.rawValue).joined(separator: "|"))> <17-30> [\(ACFan.allCases.map(\.rawValue).joined(separator: "|"))]
-  cmc ac <swing|step>
+  cmc ac louverStep
 
 Lee el emisor de scripts/devices.json y los códigos grabados de scripts/learned_codes.json.
 """

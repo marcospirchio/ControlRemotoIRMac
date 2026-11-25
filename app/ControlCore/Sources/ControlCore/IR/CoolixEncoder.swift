@@ -7,8 +7,9 @@
 /// Vector validado en hardware: frío, 24 °C, ventilador 3 → `0xB23F40`.
 public enum CoolixEncoder {
     public static let offCode: UInt32 = 0xB27BE0
-    public static let swingCode: UInt32 = 0xB26BE0
-    public static let stepCode: UInt32 = 0xB20FE0
+    /// Mueve la aleta vertical un paso por envío. Grabado del control del MSBI-12H-01F (coincide con
+    /// "step" de IRremoteESP8266). El "swing" genérico (`0xB26BE0`) en este equipo alterna otra función del visor.
+    public static let louverStepCode: UInt32 = 0xB20FE0
 
     // Tiempos medidos en la captura del control original del aire.
     static let timing = PulseDistanceTiming(
@@ -48,11 +49,14 @@ public enum CoolixEncoder {
             | (modeBits << 2)
     }
 
-    public static func signal(code: UInt32) -> IRSignal {
+    /// - Parameter repeats: el control original repite 2 veces los estados y envía 1 sola vez los
+    ///   comandos sueltos (paso de aleta); repetirlos podría alternarlos dos veces.
+    public static func signal(code: UInt32, repeats: Int = 2) -> IRSignal {
         let bytes = [UInt8((code >> 16) & 0xFF), UInt8((code >> 8) & 0xFF), UInt8(code & 0xFF)]
         let bits = bytes.flatMap { $0.bits(.msbFirst) + (~$0).bits(.msbFirst) }
         let frame = timing.header() + timing.pulses(for: bits)
-        return IRSignal(pulses: frame + [timing.bitMark, frameGap] + frame + [timing.bitMark, trailingSpace])
+        let gaps = Array(repeating: [timing.bitMark, frameGap], count: max(repeats, 1) - 1) + [[timing.bitMark, trailingSpace]]
+        return IRSignal(pulses: gaps.flatMap { frame + $0 })
     }
 
     public static func signal(for state: ACState) -> IRSignal {

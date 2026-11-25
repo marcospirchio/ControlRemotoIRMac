@@ -8,8 +8,8 @@ public enum ACFan: String, Codable, CaseIterable, Sendable {
 
 /// Acciones del aire que no forman parte del estado (Coolix las envía como comandos sueltos).
 public enum ACAction: String, Codable, CaseIterable, Sendable {
-    case swing
-    case step
+    /// Mueve la aleta vertical una posición (como el botón del control original).
+    case louverStep
 }
 
 /// Último estado enviado al aire. El IR es unidireccional: no refleja el estado real del equipo.
