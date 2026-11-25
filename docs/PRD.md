@@ -117,12 +117,21 @@ comandos enviados desde la Mac al emisor por LAN.
 
 ## 8. Milestones
 
-| Milestone | Features incluidas | Criterio de completitud |
-|-----------|-------------------|------------------------|
-| M1 — Núcleo de comunicación | F7 + envío de comandos | La app nativa manda un comando a cada aparato y estos responden |
-| M2 — Panel | F1, F2, F3, F4 | Se controlan TV, aire y parlante desde la barra de menú |
-| M3 — Escenas | F5 | Se crea "Modo peli" y funciona con un clic |
-| M4 — Programaciones | F6 | Se programa "apagar aire 2:00" y se ejecuta solo |
+| Milestone | Features incluidas | Criterio de completitud | Estado |
+|-----------|-------------------|------------------------|--------|
+| M1 — Núcleo de comunicación | F7 + envío de comandos | La app nativa manda un comando a cada aparato y estos responden | ✅ Casi completo (ver abajo) |
+| M2 — Panel | F1, F2, F3, F4 | Se controlan TV, aire y parlante desde la barra de menú | ⏳ Bloqueado: falta instalar Xcode |
+| M3 — Escenas | F5 | Se crea "Modo peli" y funciona con un clic | Pendiente |
+| M4 — Programaciones | F6 | Se programa "apagar aire 2:00" y se ejecuta solo | Pendiente |
+
+### Estado de M1 (al 2026-11-25)
+
+- ✅ Paquete Swift `app/ControlCore` + herramienta de terminal `cmc`.
+- ✅ Validado en hardware con código Swift nativo (0,2–0,3 s por comando):
+  TV (vol±), aire (estado no grabado frío 22 °C, apagar, swing, mover aletas), parlante (vol+, encendido).
+- ⏳ Correr los tests automáticos (`swift test`): escritos, requieren Xcode.
+- ⏳ F7 — búsqueda del emisor por UDP si cambia de IP. Alternativa/complemento: reservar IP fija en el router.
+- ⏳ F7 — indicador de estado de conexión en el panel (se hace en M2).
 
 ## 9. Preguntas abiertas
 
