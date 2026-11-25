@@ -1,0 +1,32 @@
+# Decisiones técnicas — ControlMac
+
+## D-001 · Control local (LAN) del emisor IR Tuya — DECIDIDO
+
+- La Mac habla directo con el emisor IR (`<ip-del-emisor>`, protocolo Tuya 3.3) vía `tinytuya`.
+- La cuenta de Tuya IoT se usa **una sola vez** para obtener la `local key`. Después no se depende de la nube.
+- Si el emisor se resetea o se re-vincula en Smart Life (cambio de router/WiFi), la key cambia y hay que volver a correr `tinytuya wizard`.
+
+## D-002 · Códigos IR generados + grabación como respaldo — DECIDIDO
+
+- Samsung TV UN50AU7000: protocolo Samsung32, device 7. **Validado** (vol_up generado funciona).
+- Midea MSBI-12H-01F: protocolo **Coolix** (no Midea). **Validado** con una grabación del control original:
+  `B2 3F 40` = frío, 24 °C, ventilador máximo. Los estados se generan, no se graban.
+- Logitech Z607: códigos de Z906 y Z5500 **no funcionan** y el control original está roto.
+  Se recuperaron (una sola vez, vía API "IR Control Hub") los códigos que Smart Life tenía grabados:
+  NEC extendido, dirección `0x8070` (mute 185, bluetooth 186, next 175, previous 174, vol+ 199, vol- 200).
+  `power` no sigue ese patrón → se usa el código crudo guardado en `scripts/learned_codes.json`.
+
+## D-003 · Bloquear internet al emisor IR desde el router — PENDIENTE (opcional)
+
+**Idea:** una vez obtenida la local key, bloquearle la salida a internet al emisor IR desde el router (por MAC o IP fija), dejándolo solo en la red local.
+
+**A favor:**
+- Corte total con la nube de Tuya: privacidad, sin telemetría.
+- Tuya no puede empujar actualizaciones de firmware que cambien la key o rompan el control local.
+- El control desde la Mac sigue funcionando igual (es 100% LAN).
+
+**En contra:**
+- Deja de funcionar desde la app Smart Life (celular, fuera de casa, Alexa/Google si estuvieran vinculados).
+- Conviene reservarle IP fija en el DHCP del router para que la app la encuentre siempre.
+
+**Cuándo hacerlo:** después de validar que todo funciona local desde la Mac.
