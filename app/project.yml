@@ -1,0 +1,49 @@
+# Proyecto Xcode generado con XcodeGen (ADR-6). Regenerar con: cd app && xcodegen generate
+name: ControlMac
+options:
+  bundleIdPrefix: com.marcos
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+
+packages:
+  ControlCore:
+    path: ControlCore
+
+targets:
+  ControlMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: ControlMac
+      # Código crudo del encendido del parlante (no es secreto). Ver docs/DECISIONS.md, D-002.
+      - path: ../scripts/learned_codes.json
+        buildPhase: resources
+    dependencies:
+      - package: ControlCore
+        product: ControlCore
+    info:
+      path: ControlMac/App/Info.plist
+      properties:
+        CFBundleDisplayName: ControlMac
+        CFBundleShortVersionString: "0.2.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.utilities
+        LSUIElement: true
+        NSLocalNetworkUsageDescription: ControlMac se conecta al emisor infrarrojo de tu red local para controlar la TV, el aire y el parlante.
+    entitlements:
+      path: ControlMac/App/ControlMac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.network.server: true
+        com.apple.security.files.user-selected.read-only: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.marcos.ControlMac
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        ENABLE_HARDENED_RUNTIME: true
+        MARKETING_VERSION: "0.2.0"
