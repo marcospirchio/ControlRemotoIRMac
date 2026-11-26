@@ -82,6 +82,12 @@ Así se compila y prueba con `swift build`/`swift test` sin abrir Xcode. Incluye
 (`swift run --package-path app/ControlCore cmc tv volUp`, desde la raíz) para probar contra el hardware real.
 Execution, Persistence y Scheduling se agregan a ese paquete cuando se implementen.
 
+**Ajuste en implementación (M2):** el panel abre en un living dibujado (`Features/Panel/LivingRoomView`);
+cada aparato abre su propio control con estética distinta (`TV/TVRemoteView`, `AirConditioner/ACRemoteView`,
+`Speaker/SpeakerRemoteView`). Las teclas comparten `RemoteKey` (envío + repetición al mantener). El estado vive en
+`App/AppModel` (`@Observable`, compone `TuyaClient` + `CommandExecutor`). `JSONStore`, `KeychainStore`,
+`CommandExecutor` y la importación de `devices.json` están en `ControlCore`. `learned_codes.json` se toma de `scripts/`.
+
 **Capas** (equivalente a controller → service → repository):
 `Features (Views + Stores @Observable)` → `CommandExecutor` → `IRCodeCatalog` → `TuyaClient` → red.
 Las vistas nunca hablan con `TuyaClient` directo.
@@ -101,7 +107,7 @@ Todo se persiste como JSON en `~/Library/Application Support/ControlMac/`. No ha
 #### DeviceCommand (enum Codable)
 | Caso | Payload | Ejemplo |
 |------|---------|---------|
-| `tv(TVKey)` | power, powerOn, powerOff, volUp, volDown, mute, chUp, chDown, up, down, left, right, ok, back, home, menu, exit, source | `.tv(.volUp)` |
+| `tv(TVKey)` | power, powerOn, powerOff, volUp, volDown, mute, chUp, chDown, up, down, left, right, ok, back, home, menu, exit, source, guide, channelList | `.tv(.volUp)` |
 | `speaker(SpeakerKey)` | power, volUp, volDown, mute, bluetooth, next, previous | `.speaker(.mute)` |
 | `ac(ACState)` | estado completo | `.ac(ACState(power: true, mode: .cool, temp: 24, fan: .three))` |
 | `acAction(ACAction)` | swing, louverStep | `.acAction(.louverStep)` |

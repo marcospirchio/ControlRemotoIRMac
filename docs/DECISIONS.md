@@ -21,6 +21,15 @@
   NEC extendido, dirección `0x8070` (mute 185, bluetooth 186, next 175, previous 174, vol+ 199, vol- 200).
   `power` no sigue ese patrón → se usa el código crudo guardado en `scripts/learned_codes.json`.
 
+## D-004 · Emisor IR "dormido" para la red local — EN OBSERVACIÓN
+
+- Observado al estrenar la app (2026-11-26): el emisor anunciaba su presencia por UDP pero no contestaba ARP
+  (`Host is down`, entrada `incomplete`) durante más de 2 minutos. Un comando desde Smart Life (vía nube) lo despertó
+  y desde ahí la app conectó.
+- Mitigación actual: la app mantiene la conexión TCP abierta con heartbeat cada 10 s (ADR-2).
+- **Si se repite:** fijar la entrada ARP en la Mac (`arp -s <ip-del-emisor> <mac-del-emisor>`, persistida con un
+  LaunchDaemon) y reservar IP fija al emisor en el router. **Descartado:** despertarlo por la nube de Tuya (D-001).
+
 ## D-003 · Bloquear internet al emisor IR desde el router — PENDIENTE (opcional)
 
 **Idea:** una vez obtenida la local key, bloquearle la salida a internet al emisor IR desde el router (por MAC o IP fija), dejándolo solo en la red local.
