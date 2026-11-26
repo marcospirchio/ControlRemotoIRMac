@@ -17,13 +17,6 @@ struct CLIError: Error, CustomStringConvertible {
     let description: String
 }
 
-struct DeviceEntry: Decodable {
-    let id: String
-    let key: String
-    let ip: String?
-    let category: String?
-}
-
 func parseCommand(_ args: [String]) throws -> DeviceCommand {
     guard args.count >= 2 else { throw CLIError(description: usage) }
     let (appliance, action) = (args[0], args[1])
@@ -48,21 +41,15 @@ func parseCommand(_ args: [String]) throws -> DeviceCommand {
     }
 }
 
-func loadBlasterConfig(from url: URL) throws -> BlasterConfig {
-    let devices = try JSONDecoder().decode([DeviceEntry].self, from: Data(contentsOf: url))
-    guard let blaster = devices.first(where: { $0.category == "wnykq" }) else {
-        throw CLIError(description: "No hay un emisor IR (categoría wnykq) en \(url.path)")
-    }
-    return BlasterConfig(deviceId: blaster.id, host: blaster.ip ?? "<ip-del-emisor>", localKey: blaster.key)
-}
-
 do {
     let command = try parseCommand(Array(CommandLine.arguments.dropFirst()))
     let scripts = URL(fileURLWithPath: "scripts", isDirectory: true)
     let catalog = IRCodeCatalog(
         learnedCodes: try IRCodeCatalog.loadLearnedCodes(from: scripts.appendingPathComponent("learned_codes.json"))
     )
-    let client = try TuyaClient(config: loadBlasterConfig(from: scripts.appendingPathComponent("devices.json")))
+    let client = try TuyaClient(
+        config: BlasterConfig.importingTinyTuyaDevices(Data(contentsOf: scripts.appendingPathComponent("devices.json")))
+    )
 
     let started = ContinuousClock.now
     try await client.sendIR(catalog.signal(for: command))

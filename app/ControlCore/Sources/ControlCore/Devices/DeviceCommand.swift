@@ -4,6 +4,7 @@ public enum TVKey: String, Codable, CaseIterable, Sendable {
     case chUp, chDown
     case up, down, left, right, ok
     case back, home, menu, exit, source
+    case guide, channelList
 }
 
 public enum SpeakerKey: String, Codable, CaseIterable, Sendable {

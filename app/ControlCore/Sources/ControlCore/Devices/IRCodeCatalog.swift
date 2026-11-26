@@ -76,6 +76,8 @@ public struct IRCodeCatalog: Sendable {
         case .ok: 104
         case .back: 88
         case .exit: 45
+        case .guide: 79
+        case .channelList: 107
         }
     }
 
