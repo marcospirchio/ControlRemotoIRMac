@@ -252,6 +252,7 @@ private struct TemperatureRocker: View {
             Text("TEMP")
                 .font(.system(size: 9, weight: .bold))
                 .foregroundStyle(Color(white: 0.45))
+                .fixedSize()
             half(symbol: "plus", help: "Subir temperatura", enabled: temperature < range.upperBound) {
                 onChange(temperature + 1)
             }
@@ -270,7 +271,7 @@ private struct TemperatureRocker: View {
                 Image(systemName: symbol)
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(Color(white: 0.3))
-                    .frame(width: 44, height: 34)
+                    .frame(width: 38, height: 34)
                     .background(Capsule().fill(.black.opacity(pressed ? 0.08 : 0)))
             })
             .disabled(!enabled)
