@@ -30,6 +30,15 @@
 - **Si se repite:** fijar la entrada ARP en la Mac (`arp -s <ip-del-emisor> <mac-del-emisor>`, persistida con un
   LaunchDaemon) y reservar IP fija al emisor en el router. **Descartado:** despertarlo por la nube de Tuya (D-001).
 
+## D-005 · Escenas: se graban, no se arman con formularios — DECIDIDO
+
+- Crear una escena = tocar "+ Nueva escena" y usar los controles normalmente. Mientras se graba, los botones
+  **no envían** nada (elegido por el usuario): así se puede armar "Apagar todo" con todo prendido.
+- Al grabar, los cambios seguidos del aire se guardan como un solo paso (estado final) y el mismo botón repetido
+  como un paso con repeticiones (`SceneRecorder`).
+- El encendido de la TV en una escena pregunta "¿encender o apagar?" y usa los códigos discretos 153/152.
+- El home no crece: la fila de escenas reemplaza a los botones TV / Aire / Parlante (redundantes con el living).
+
 ## D-003 · Bloquear internet al emisor IR desde el router — PENDIENTE (opcional)
 
 **Idea:** una vez obtenida la local key, bloquearle la salida a internet al emisor IR desde el router (por MAC o IP fija), dejándolo solo en la red local.

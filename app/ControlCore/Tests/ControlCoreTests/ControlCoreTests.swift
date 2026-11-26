@@ -152,3 +152,51 @@ struct CatalogTests {
         #expect(decoded == command)
     }
 }
+
+@Suite("Escenas")
+struct SceneTests {
+    @Test("varios cambios seguidos del aire quedan como un paso con el estado final")
+    func coalescesACChanges() {
+        var recorder = SceneRecorder()
+        recorder.record(.ac(ACState(power: true, mode: .cool, temperature: 24)))
+        recorder.record(.ac(ACState(power: true, mode: .cool, temperature: 23)))
+        recorder.record(.ac(ACState(power: true, mode: .cool, temperature: 22)))
+        #expect(recorder.steps.map(\.command) == [.ac(ACState(power: true, mode: .cool, temperature: 22))])
+    }
+
+    @Test("el mismo botón repetido suma repeticiones")
+    func countsRepeats() {
+        var recorder = SceneRecorder()
+        for _ in 0..<5 { recorder.record(.speaker(.volUp)) }
+        #expect(recorder.steps.count == 1)
+        #expect(recorder.steps[0].repeatCount == 5)
+    }
+
+    @Test("encender no se agrupa: dos toques son dos pasos")
+    func powerIsNotRepeated() {
+        var recorder = SceneRecorder()
+        recorder.record(.tv(.powerOn))
+        recorder.record(.tv(.powerOn))
+        #expect(recorder.steps.count == 2)
+    }
+
+    @Test("comandos distintos quedan en orden")
+    func keepsOrder() {
+        var recorder = SceneRecorder()
+        recorder.record(.tv(.powerOn))
+        recorder.record(.ac(ACState(power: true)))
+        recorder.record(.tv(.volUp))
+        recorder.record(.ac(ACState(power: false)))
+        #expect(recorder.steps.map(\.command) == [.tv(.powerOn), .ac(ACState(power: true)), .tv(.volUp), .ac(ACState(power: false))])
+    }
+
+    @Test("una escena se serializa y deserializa")
+    func sceneCodable() throws {
+        let scene = HomeScene(name: "Modo peli", symbol: "film", steps: [
+            SceneStep(command: .tv(.powerOn)),
+            SceneStep(command: .speaker(.volUp), repeatCount: 3, delayAfterMs: 0),
+        ])
+        let decoded = try JSONDecoder().decode(HomeScene.self, from: JSONEncoder().encode(scene))
+        #expect(decoded == scene)
+    }
+}

@@ -19,16 +19,25 @@ struct PanelView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
+            if model.isRecording {
+                RecordingBanner()
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+
             ZStack {
-                switch selected {
-                case nil:
-                    home.transition(.move(edge: .leading).combined(with: .opacity))
-                case .tv:
-                    TVRemoteView().transition(.move(edge: .trailing).combined(with: .opacity))
-                case .ac:
-                    ACRemoteView().transition(.move(edge: .trailing).combined(with: .opacity))
-                case .speaker:
-                    SpeakerRemoteView().transition(.move(edge: .trailing).combined(with: .opacity))
+                if model.sceneDraft != nil {
+                    SceneEditorView().transition(.move(edge: .trailing).combined(with: .opacity))
+                } else {
+                    switch selected {
+                    case nil:
+                        home.transition(.move(edge: .leading).combined(with: .opacity))
+                    case .tv:
+                        TVRemoteView().transition(.move(edge: .trailing).combined(with: .opacity))
+                    case .ac:
+                        ACRemoteView().transition(.move(edge: .trailing).combined(with: .opacity))
+                    case .speaker:
+                        SpeakerRemoteView().transition(.move(edge: .trailing).combined(with: .opacity))
+                    }
                 }
             }
             .frame(maxWidth: .infinity)
@@ -36,11 +45,18 @@ struct PanelView: View {
         .padding(12)
         .frame(width: 340)
         .animation(.snappy(duration: 0.3), value: selected)
+        .animation(.snappy(duration: 0.3), value: model.sceneDraft?.id)
+        .animation(.snappy(duration: 0.3), value: model.isRecording)
+        // Al abrir el editor (terminar de grabar), volver al inicio para que al salir se vea el living.
+        .onChange(of: model.sceneDraft?.id) { _, id in if id != nil { selected = nil } }
     }
 
     private var header: some View {
         HStack {
-            if let selected {
+            if model.sceneDraft != nil {
+                Text(model.scenes.contains { $0.id == model.sceneDraft?.id } ? "Editar escena" : "Nueva escena")
+                    .font(.system(size: 13, weight: .bold))
+            } else if let selected {
                 Button {
                     self.selected = nil
                 } label: {
@@ -65,12 +81,13 @@ struct PanelView: View {
         VStack(spacing: 10) {
             LivingRoomView { selected = $0 }
 
-            HStack(spacing: 6) {
-                ForEach(Appliance.allCases) { appliance in
-                    Button(appliance.title) { selected = appliance }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-                }
+            if model.isRecording {
+                Text("Tocá un aparato y usá sus botones.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .frame(height: 26)
+            } else {
+                ScenesBar()
             }
 
             HStack {

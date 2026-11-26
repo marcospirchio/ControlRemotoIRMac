@@ -121,7 +121,7 @@ comandos enviados desde la Mac al emisor por LAN.
 |-----------|-------------------|------------------------|--------|
 | M1 — Núcleo de comunicación | F7 + envío de comandos | La app nativa manda un comando a cada aparato y estos responden | ✅ Casi completo (ver abajo) |
 | M2 — Panel | F1, F2, F3, F4 | Se controlan TV, aire y parlante desde la barra de menú | ✅ Completo (validado por el usuario) |
-| M3 — Escenas | F5 | Se crea "Modo peli" y funciona con un clic | Pendiente |
+| M3 — Escenas | F5 | Se crea "Modo peli" y funciona con un clic | 🧪 Implementado, falta probar con el usuario |
 | M4 — Programaciones | F6 | Se programa "apagar aire 2:00" y se ejecuta solo | Pendiente |
 
 ### Estado de M1 (al 2026-11-25)
@@ -142,10 +142,17 @@ comandos enviados desde la Mac al emisor por LAN.
 - ✅ Ajustes: importar `devices.json`, local key en el llavero, abrir al iniciar sesión.
 - ⏳ Pendiente: copiar la app a /Applications antes de activar "Abrir al iniciar sesión".
 
+### Estado de M3 (al 2026-11-26)
+
+- 🧪 Escenas implementadas: se **graban** usando los controles (los botones anotan, no envían), se editan
+  (nombre, ícono, orden, repeticiones, pausas) y aparecen como botones debajo del living.
+- ✅ TV: encender (Samsung 153) y apagar (152) separados, validados. Las escenas usan esos en lugar del alternar.
+- ⏳ Falta probarlas en uso real con el usuario.
+
 ## 9. Preguntas abiertas
 
 1. ~~Modos del aire~~ → **Resuelto:** frío, calor, seco, ventilación y automático; ventilador auto/1/2/3.
 2. ~~Swing~~ → **Resuelto:** swing automático `B26BE0` (alternar) y paso de aleta `B20FE0` (grabado), ambos validados.
    La app no puede saber si el swing quedó activo ni la posición real de las aletas.
-3. **TV — encendido/apagado separados:** Samsung tiene códigos separados de "encender" y "apagar" además del alternar. ¿Se prefiere usar los separados (más confiables en escenas)? A validar en prueba.
+3. ~~TV — encendido/apagado separados~~ → **Resuelto:** 153/152 validados; se usan en escenas.
 4. **Comunicación con el emisor:** reimplementar el protocolo Tuya en Swift (app autocontenida) vs. reusar el script Python como servicio auxiliar. Se decide en `/arch`.
