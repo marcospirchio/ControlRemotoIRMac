@@ -39,6 +39,21 @@
 - El encendido de la TV en una escena pregunta "¿encender o apagar?" y usa los códigos discretos 153/152.
 - El home no crece: la fila de escenas reemplaza a los botones TV / Aire / Parlante (redundantes con el living).
 
+## D-006 · Programaciones sin depender de que la Mac esté despierta — EN DEFINICIÓN
+
+El usuario no quiere que la Mac tenga que estar siempre prendida. Alternativas evaluadas (2026-11-26):
+
+1. **Timer propio del aire (Coolix TIMER):** la app envía "apagar/prender en X horas" y el aire cuenta solo.
+   Sin Mac ni nube. Limitación: horas/medias horas relativas, no hora exacta. **Primera opción** (a validar
+   grabando el botón TIMER del control original).
+2. **Automatizaciones de Smart Life:** funcionan sin Mac, pero dependen de la nube de Tuya (contradice D-001). Plan B.
+3. **Despertar programado de macOS (`pmset`):** la Mac se despierta a la hora, ejecuta y se vuelve a dormir.
+   Requiere permiso de administrador; a probar con la tapa cerrada.
+4. **Raspberry Pi 5 (el usuario ya tiene una):** servicio siempre prendido en la LAN que ejecute las programaciones.
+   Lo más confiable; **postergado por decisión del usuario**. Si se retoma: correr la lógica de `ControlCore`
+   en Linux (reemplazar Network.framework/CommonCrypto) o reutilizar `scripts/ir_lab.py`, y que la app de la
+   Mac solo edite las programaciones.
+
 ## D-003 · Bloquear internet al emisor IR desde el router — PENDIENTE (opcional)
 
 **Idea:** una vez obtenida la local key, bloquearle la salida a internet al emisor IR desde el router (por MAC o IP fija), dejándolo solo en la red local.
