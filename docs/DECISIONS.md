@@ -39,13 +39,12 @@
 - El encendido de la TV en una escena pregunta "¿encender o apagar?" y usa los códigos discretos 153/152.
 - El home no crece: la fila de escenas reemplaza a los botones TV / Aire / Parlante (redundantes con el living).
 
-## D-006 · Programaciones sin depender de que la Mac esté despierta — EN DEFINICIÓN
+## D-006 · Programaciones sin depender de que la Mac esté despierta — EN PAUSA
 
 El usuario no quiere que la Mac tenga que estar siempre prendida. Alternativas evaluadas (2026-11-26):
 
 1. **Timer propio del aire (Coolix TIMER):** la app envía "apagar/prender en X horas" y el aire cuenta solo.
-   Sin Mac ni nube. Limitación: horas/medias horas relativas, no hora exacta. **Primera opción** (a validar
-   grabando el botón TIMER del control original).
+   Sin Mac ni nube. Limitación: horas/medias horas relativas, no hora exacta. **Descartada por el usuario.**
 2. **Automatizaciones de Smart Life:** funcionan sin Mac, pero dependen de la nube de Tuya (contradice D-001). Plan B.
 3. **Despertar programado de macOS (`pmset`):** la Mac se despierta a la hora, ejecuta y se vuelve a dormir.
    Requiere permiso de administrador; a probar con la tapa cerrada.

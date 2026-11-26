@@ -122,7 +122,7 @@ comandos enviados desde la Mac al emisor por LAN.
 | M1 — Núcleo de comunicación | F7 + envío de comandos | La app nativa manda un comando a cada aparato y estos responden | ✅ Casi completo (ver abajo) |
 | M2 — Panel | F1, F2, F3, F4 | Se controlan TV, aire y parlante desde la barra de menú | ✅ Completo (validado por el usuario) |
 | M3 — Escenas | F5 | Se crea "Modo peli" y funciona con un clic | 🧪 Implementado, falta probar con el usuario |
-| M4 — Programaciones | F6 | Se programa "apagar aire 2:00" y se ejecuta solo | Pendiente |
+| M4 — Programaciones | F6 | Se programa "apagar aire 2:00" y se ejecuta solo | ⏸ En pausa (ver D-006) |
 
 ### Estado de M1 (al 2026-11-25)
 
