@@ -4,6 +4,15 @@ App nativa para macOS (SwiftUI + Xcode) que vive en la barra de menú y controla
 y el parlante por infrarrojo, a través de un emisor IR Tuya. Funciona **100% por red local**: después de la
 configuración inicial no depende de la nube de Tuya.
 
+<p align="center">
+  <img src="docs/images/living.png" alt="Living con la TV, el aire y el parlante" width="320">
+  <img src="docs/images/tv.png" alt="Control de la TV" width="220">
+</p>
+<p align="center">
+  <img src="docs/images/aire.png" alt="Control del aire con visor LCD" width="320">
+  <img src="docs/images/parlante.png" alt="Control del parlante" width="320">
+</p>
+
 ## Qué hace
 
 - **Panel en la barra de menú** con un living dibujado: tocás la TV, el aire o el parlante y se abre su control.
